@@ -361,56 +361,15 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   transition: border-color .3s var(--ease-out);
 }
 
-.project__preview {
-  aspect-ratio: 16 / 10;
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: 6px;
-  overflow: hidden;
-  transition: transform .5s var(--ease-out);
+/* print do topo da demo, tirado no celular */
+.project__shot {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: top;
+  border-bottom: 1px solid var(--border);
 }
-
-.project__preview-title { font-size: 1.5rem; line-height: 1.1; }
-.project__preview-sub { font-size: .875rem; opacity: .85; }
-.project__preview-btn {
-  align-self: flex-start;
-  margin-top: 10px;
-  font-size: .78rem;
-  font-weight: 600;
-  padding: 6px 14px;
-  border-radius: var(--pill);
-}
-
-.project__preview--barber {
-  background:
-    radial-gradient(circle at 85% 15%, rgba(201, 162, 75, .3), transparent 45%),
-    repeating-linear-gradient(135deg, #141414 0 14px, #181818 14px 28px);
-  color: #EDE6D6;
-}
-.project__preview--barber .project__preview-title { font-family: Georgia, "Times New Roman", serif; font-style: italic; color: #C9A24B; }
-.project__preview--barber .project__preview-btn { background: #C9A24B; color: #111; }
-
-.project__preview--gym {
-  /* faixa inclinada "\": fica mais à direita embaixo, onde está o texto */
-  background:
-    linear-gradient(65deg, transparent 70%, rgba(182, 255, 46, .9) 70% 77%, transparent 77%),
-    #0E0F12;
-  color: #F2F2F2;
-}
-.project__preview--gym .project__preview-title { font-stretch: 75%; font-weight: 800; letter-spacing: .02em; font-size: 2rem; }
-.project__preview--gym > * { max-width: 62%; }
-.project__preview--gym .project__preview-btn { background: #B6FF2E; color: #0E0F12; }
-
-.project__preview--food {
-  background:
-    radial-gradient(circle at 88% 20%, rgba(194, 85, 45, .22), transparent 40%),
-    #F7F0E3;
-  color: #3B2A20;
-}
-.project__preview--food .project__preview-title { font-family: Georgia, "Times New Roman", serif; color: #A8441F; }
-.project__preview--food .project__preview-btn { background: #A8441F; color: #FFF8EE; }
 
 .project__body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
 .project__body h3 { font-size: 1.35rem; margin: 14px 0 2px; }
@@ -645,7 +604,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .hero__visual:hover .hero__caption { color: var(--text); }
   .hero__visual:hover .hero__caption span { transform: translateX(4px); }
   .project:hover { border-color: var(--border-strong); }
-  .project:hover .project__preview { transform: scale(1.03); }
   .project:hover .project__link span { transform: translateX(4px); }
   .link-instagram:hover { border-color: var(--muted); background: var(--surface); }
   .contact__link:hover { border-color: var(--border-strong); }
@@ -658,9 +616,9 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
    Responsivo
    ========================================================= */
 @media (max-width: 1024px) {
-  .projects { grid-template-columns: repeat(2, 1fr); }
-  .projects .project:last-child { grid-column: span 2; }
-  .projects .project:last-child .project__preview { aspect-ratio: 16 / 6; }
+  /* os três cartões continuam lado a lado, só mais juntos */
+  .projects { gap: 16px; }
+  .project__body { padding: 16px; }
 
   .steps { grid-template-columns: 1fr; gap: 0; max-width: 620px; }
   .steps::before { top: 22px; bottom: 22px; left: 22px; right: auto; width: 1px; height: auto; }
@@ -711,10 +669,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   h1, h2, h3 { font-stretch: 106%; }
   .logo__name { font-size: 1.1rem; }
 
-  .projects { grid-template-columns: 1fr; }
-  .projects .project:last-child { grid-column: auto; }
-  .projects .project:last-child .project__preview { aspect-ratio: 16 / 10; }
-  .project__preview { aspect-ratio: 16 / 8; padding: 20px; }
+  .projects { grid-template-columns: 1fr; gap: 24px; }
 
   .hero__actions .btn { flex: 1 1 100%; }
   .service--cta .btn { justify-self: stretch; }
