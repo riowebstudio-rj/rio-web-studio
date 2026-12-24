@@ -100,8 +100,6 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .skip-link:focus { top: 12px; }
 
-.accent { color: var(--accent); }
-
 .icon {
   width: 1.2em;
   height: 1.2em;
@@ -222,7 +220,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   letter-spacing: -.025em;
   margin-bottom: .5em;
 }
-.hero__title .accent { display: block; text-wrap: pretty; }
+.hero__question { display: block; text-wrap: pretty; }
 
 .hero__lead {
   font-size: clamp(1.06rem, 1.6vw, 1.2rem);
@@ -439,7 +437,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   place-items: center;
   background: var(--surface-2);
   border: 1px solid var(--border-strong);
-  color: var(--accent);
+  color: var(--text);
   font-stretch: 115%;
   font-weight: 800;
   font-size: 1.75rem;
@@ -493,17 +491,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   transition: border-color .2s;
 }
 .contact__link strong { color: var(--text); }
-.contact__link-icon {
-  width: 46px;
-  height: 46px;
-  border-radius: var(--radius-sm);
-  display: grid;
-  place-items: center;
-  background: var(--surface-2);
-  color: var(--text);
-  font-size: 1.15rem;
-}
-.contact__link-icon--wa { background: rgba(37, 211, 102, .14); color: var(--whatsapp); }
+.contact__link-icon { flex-shrink: 0; color: var(--text); font-size: 1.25rem; }
+.contact__link-icon--wa { color: var(--whatsapp); }
 
 .form { padding: 32px; }
 .form__field { margin-bottom: 20px; }
