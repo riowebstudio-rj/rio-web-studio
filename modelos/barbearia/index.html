@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Navalha Carioca | Projeto conceito · Rio Web Studio</title>
-  <meta name="description" content="Projeto conceito do Rio Web Studio: site de uma barbearia fictícia em Botafogo.">
+  <meta name="description" content="Projeto conceito do Rio Web Studio: site de uma barbearia fictícia no Recreio.">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#111111">
   <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
@@ -46,26 +46,18 @@
     .topo .btn { padding: 10px 18px; font-size: .88rem; }
 
     /* Hero */
-    .hero {
-      min-height: 78vh;
-      display: flex;
-      align-items: center;
-      padding: 80px 0;
-      background:
-        radial-gradient(ellipse at 80% 20%, rgba(201, 162, 75, .22), transparent 55%),
-        repeating-linear-gradient(135deg, #131313 0 22px, #161616 22px 44px);
-      border-bottom: 1px solid var(--line);
-    }
-    .hero__selo { display: inline-block; font-size: .78rem; letter-spacing: .25em; text-transform: uppercase; color: var(--gold); border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold); padding: 6px 0; margin-bottom: 24px; }
+    .hero { padding: 72px 0; border-bottom: 1px solid var(--line); }
+    .hero__grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; }
+    .hero__foto { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; }
     .hero h1 { font-size: clamp(2.6rem, 7vw, 4.6rem); max-width: 12ch; }
     .hero h1 em { color: var(--gold); }
     .hero p { color: var(--muted); font-size: 1.12rem; max-width: 30em; margin-bottom: 32px; }
+    .hero .hero__lugar { font-size: 1rem; margin-bottom: 12px; }
     .hero__acoes { display: flex; flex-wrap: wrap; gap: 12px; }
 
     /* Seções */
     section { padding: 96px 0; }
     .titulo { text-align: center; margin-bottom: 48px; }
-    .titulo small { display: block; font-size: .78rem; letter-spacing: .25em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
     .titulo h2 { font-size: clamp(2rem, 4.5vw, 2.8rem); }
 
     /* Serviços */
@@ -79,10 +71,11 @@
 
     /* Diferenciais */
     .difs { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .difs__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; text-align: center; }
-    .difs__icone { width: 56px; height: 56px; margin: 0 auto 16px; border: 1px solid var(--gold); border-radius: 50%; display: grid; place-items: center; color: var(--gold); }
-    .difs__icone svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-    .difs h3 { font-size: 1.25rem; }
+    .difs__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+    .difs__foto { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; }
+    .difs__lista li { padding: 28px 0; }
+    .difs__lista li + li { border-top: 1px solid var(--line); }
+    .difs h3 { font-size: 1.5rem; margin-bottom: .3em; }
     .difs p { color: var(--muted); margin: 0; }
 
     /* Horário e local */
@@ -92,12 +85,10 @@
     .horarios li { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--line); }
     .horarios li:last-child { border: 0; }
     .horarios .fechado { color: var(--muted); }
-    .mapa { margin-top: 20px; height: 170px; border-radius: 4px; display: grid; place-items: center; color: var(--gold);
-      background: linear-gradient(90deg, transparent 47%, #262626 47% 53%, transparent 53%), linear-gradient(0deg, transparent 40%, #262626 40% 48%, transparent 48%), linear-gradient(30deg, transparent 70%, #222 70% 74%, transparent 74%), #1c1c1c; }
-    .info__card p { color: var(--muted); }
+    .info__card p { color: var(--muted); margin: 0; }
 
     /* Chamada final */
-    .chamada { text-align: center; background: radial-gradient(ellipse at center, rgba(201, 162, 75, .15), transparent 70%); }
+    .chamada { text-align: center; }
     .chamada h2 { font-size: clamp(2rem, 5vw, 3rem); }
     .chamada p { color: var(--muted); margin-bottom: 28px; }
 
@@ -106,10 +97,17 @@
 
     @media (max-width: 760px) {
       .topo nav { display: none; }
-      .hero { min-height: auto; padding: 64px 0 72px; }
+      .hero { padding: 0 0 72px; }
+      .hero__grid { grid-template-columns: 1fr; gap: 24px; }
+      /* a foto vem primeiro e vai de ponta a ponta (desconta os 20px do container) */
+      .hero__foto { order: -1; width: calc(100% + 40px); margin: 0 -20px; aspect-ratio: 16 / 10; object-position: 50% 70%; border-radius: 0; }
       .hero__acoes .btn { flex: 1 1 100%; }
       section { padding: 72px 0; }
       .difs__grid, .info { grid-template-columns: 1fr; }
+      .difs__grid { gap: 16px; }
+      .difs__foto { aspect-ratio: 4 / 3; object-position: 50% 75%; }
+      .difs__lista li { padding: 20px 0; }
+      .difs__lista li:last-child { padding-bottom: 0; }
       .info__card { padding: 24px; }
       .servico { flex-wrap: wrap; }
       .servico__pontos { display: none; }
@@ -133,21 +131,23 @@
 
   <main>
     <section class="hero">
-      <div class="container">
-        <span class="hero__selo">Barbearia · Botafogo</span>
-        <h1>Corte e barba <em>no capricho.</em></h1>
-        <p>Corte, barba e aquele papo bom. Sem fila e sem pressa: você marca o horário pelo WhatsApp e chega na hora certa.</p>
-        <div class="hero__acoes">
-          <a href="#" class="btn btn--gold js-demo-cta">Agendar pelo WhatsApp</a>
-          <a href="#servicos" class="btn btn--line">Ver serviços e preços</a>
+      <div class="container hero__grid">
+        <div>
+          <p class="hero__lugar">Barbearia no Recreio</p>
+          <h1>Corte e barba <em>no capricho.</em></h1>
+          <p>Corte, barba e aquele papo bom. Sem fila e sem pressa: você marca o horário pelo WhatsApp e chega na hora certa.</p>
+          <div class="hero__acoes">
+            <a href="#" class="btn btn--gold js-demo-cta">Agendar pelo WhatsApp</a>
+            <a href="#servicos" class="btn btn--line">Ver serviços e preços</a>
+          </div>
         </div>
+        <img class="hero__foto" src="corte.webp" width="1200" height="1500" fetchpriority="high" alt="Barbeiro fazendo um degradê na máquina">
       </div>
     </section>
 
     <section id="servicos">
       <div class="container">
         <div class="titulo">
-          <small>Tabela</small>
           <h2>Serviços e preços</h2>
         </div>
         <ul class="servicos">
@@ -164,21 +164,21 @@
 
     <section class="difs">
       <div class="container difs__grid">
-        <div>
-          <div class="difs__icone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-          <h3>Hora marcada</h3>
-          <p>Agenda pelo WhatsApp. Chegou, sentou, cortou.</p>
-        </div>
-        <div>
-          <div class="difs__icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3l12 12M6 3v6l9 9a2 2 0 0 0 3-3"/></svg></div>
-          <h3>Navalha de verdade</h3>
-          <p>Barba feita com toalha quente, do jeito clássico.</p>
-        </div>
-        <div>
-          <div class="difs__icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 8h1a4 4 0 0 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><path d="M6 2v3M10 2v3M14 2v3"/></svg></div>
-          <h3>Café por nossa conta</h3>
-          <p>Cafezinho enquanto espera e o jogo passando na TV.</p>
-        </div>
+        <img class="difs__foto" src="salao.webp" width="1200" height="1500" loading="lazy" alt="Cadeiras de barbeiro em frente aos espelhos">
+        <ul class="difs__lista">
+          <li>
+            <h3>Hora marcada</h3>
+            <p>Agenda pelo WhatsApp. Chegou, sentou, cortou.</p>
+          </li>
+          <li>
+            <h3>Navalha de verdade</h3>
+            <p>Barba feita com toalha quente, do jeito clássico.</p>
+          </li>
+          <li>
+            <h3>Café por nossa conta</h3>
+            <p>Cafezinho enquanto espera e o jogo passando na TV.</p>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -194,10 +194,7 @@
         </div>
         <div class="info__card" id="local">
           <h3>Onde estamos</h3>
-          <p>Rua Exemplo, 123, Botafogo, Rio de Janeiro<br>(endereço fictício)</p>
-          <div class="mapa" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="34" height="34"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
-          </div>
+          <p>Rua Exemplo, 123, Recreio dos Bandeirantes (endereço fictício)</p>
         </div>
       </div>
     </section>
