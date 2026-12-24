@@ -15,7 +15,6 @@ modelos/
   barbearia/index.html     Navalha Carioca (conceito)
   academia/index.html      Pulso Fit (conceito)
   restaurante/index.html   Tempero da Vila (conceito)
-  previa-brabus/index.html prévia para a Brabus Barber Shop (noindex, fora do portfólio)
 ```
 
 ## Ver no seu computador
