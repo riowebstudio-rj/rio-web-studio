@@ -10,6 +10,7 @@ index.html                 página principal (uma página só)
 css/style.css              estilos
 js/main.js                 menu do celular, animações, formulário → WhatsApp
 assets/favicon.svg         ícone da aba
+privacidade/index.html     política de privacidade
 modelos/
   comum/                   faixa "projeto conceito" usada pelas 3 demos
   barbearia/index.html     Navalha Carioca (conceito)
