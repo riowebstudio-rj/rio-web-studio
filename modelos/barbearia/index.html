@@ -46,20 +46,13 @@
     .topo .btn { padding: 10px 18px; font-size: .88rem; }
 
     /* Hero */
-    .hero {
-      min-height: 78vh;
-      display: flex;
-      align-items: center;
-      padding: 80px 0;
-      background:
-        radial-gradient(ellipse at 80% 20%, rgba(201, 162, 75, .22), transparent 55%),
-        repeating-linear-gradient(135deg, #131313 0 22px, #161616 22px 44px);
-      border-bottom: 1px solid var(--line);
-    }
-    .hero__selo { display: inline-block; font-size: .78rem; letter-spacing: .25em; text-transform: uppercase; color: var(--gold); border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold); padding: 6px 0; margin-bottom: 24px; }
+    .hero { padding: 72px 0; border-bottom: 1px solid var(--line); }
+    .hero__grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 56px; align-items: center; }
+    .hero__foto { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 6px; }
     .hero h1 { font-size: clamp(2.6rem, 7vw, 4.6rem); max-width: 12ch; }
     .hero h1 em { color: var(--gold); }
     .hero p { color: var(--muted); font-size: 1.12rem; max-width: 30em; margin-bottom: 32px; }
+    .hero .hero__lugar { font-size: 1rem; margin-bottom: 12px; }
     .hero__acoes { display: flex; flex-wrap: wrap; gap: 12px; }
 
     /* Seções */
@@ -106,7 +99,10 @@
 
     @media (max-width: 760px) {
       .topo nav { display: none; }
-      .hero { min-height: auto; padding: 64px 0 72px; }
+      .hero { padding: 0 0 72px; }
+      .hero__grid { grid-template-columns: 1fr; gap: 24px; }
+      /* a foto vem primeiro e vai de ponta a ponta (desconta os 20px do container) */
+      .hero__foto { order: -1; width: calc(100% + 40px); margin: 0 -20px; aspect-ratio: 16 / 10; object-position: 50% 70%; border-radius: 0; }
       .hero__acoes .btn { flex: 1 1 100%; }
       section { padding: 72px 0; }
       .difs__grid, .info { grid-template-columns: 1fr; }
@@ -133,14 +129,17 @@
 
   <main>
     <section class="hero">
-      <div class="container">
-        <span class="hero__selo">Barbearia · Botafogo</span>
-        <h1>Corte e barba <em>no capricho.</em></h1>
-        <p>Corte, barba e aquele papo bom. Sem fila e sem pressa: você marca o horário pelo WhatsApp e chega na hora certa.</p>
-        <div class="hero__acoes">
-          <a href="#" class="btn btn--gold js-demo-cta">Agendar pelo WhatsApp</a>
-          <a href="#servicos" class="btn btn--line">Ver serviços e preços</a>
+      <div class="container hero__grid">
+        <div>
+          <p class="hero__lugar">Barbearia no Recreio</p>
+          <h1>Corte e barba <em>no capricho.</em></h1>
+          <p>Corte, barba e aquele papo bom. Sem fila e sem pressa: você marca o horário pelo WhatsApp e chega na hora certa.</p>
+          <div class="hero__acoes">
+            <a href="#" class="btn btn--gold js-demo-cta">Agendar pelo WhatsApp</a>
+            <a href="#servicos" class="btn btn--line">Ver serviços e preços</a>
+          </div>
         </div>
+        <img class="hero__foto" src="corte.webp" width="1200" height="1500" fetchpriority="high" alt="Barbeiro fazendo um degradê na máquina">
       </div>
     </section>
 
