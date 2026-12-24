@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/style.css?v=6">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -39,8 +39,8 @@
 
       <nav class="nav" id="nav" aria-label="Menu principal">
         <ul class="nav__list">
-          <li><a href="#servicos" class="nav__link">Serviços</a></li>
           <li><a href="#projetos" class="nav__link">Projetos</a></li>
+          <li><a href="#servicos" class="nav__link">Serviços</a></li>
           <li><a href="#como-funciona" class="nav__link">Como funciona</a></li>
           <li><a href="#sobre" class="nav__link">Sobre</a></li>
           <li><a href="#contato" class="nav__link">Contato</a></li>
@@ -62,7 +62,7 @@
         <div class="hero__text">
           <h1 class="hero__title">
             Seu cliente procura no Google antes de entrar pela sua porta.
-            <span class="accent">O que ele encontra?</span>
+            <span class="hero__question">O que ele encontra?</span>
           </h1>
           <p class="hero__lead">
             Faço sites rápidos e bonitos para barbearias, restaurantes, academias e outros negócios de bairro.
@@ -98,6 +98,54 @@
             <li>Barbearias</li><li>Restaurantes</li><li>Academias</li><li>Personal trainers</li>
             <li>Lojas</li><li>Escolinhas de esporte</li><li>Eventos</li><li>Salões de beleza</li>
           </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PROJETOS ========== -->
+    <section class="section section--alt" id="projetos">
+      <div class="container">
+        <div class="section__head">
+          <h2 class="section__title">Veja como o seu site pode ficar</h2>
+          <p class="section__lead">
+            Estes são <strong>projetos conceito</strong>: negócios fictícios que eu criei para mostrar o estilo do meu trabalho.
+            Abra no celular e navegue como se fosse o seu cliente.
+          </p>
+        </div>
+
+        <div class="projects">
+          <a class="project" href="modelos/barbearia/">
+            <img class="project__shot" src="assets/card-barbearia.jpg" width="780" height="976" loading="lazy" alt="">
+            <div class="project__body">
+              <span class="badge">Projeto conceito</span>
+              <h3>Navalha Carioca</h3>
+              <p class="project__type">Barbearia</p>
+              <p>Clássico em preto e dourado. Tabela de serviços com preços, horários e agendamento pelo WhatsApp.</p>
+              <span class="project__link">Ver projeto <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+
+          <a class="project" href="modelos/academia/">
+            <img class="project__shot" src="assets/card-academia.jpg" width="780" height="976" loading="lazy" alt="">
+            <div class="project__body">
+              <span class="badge">Projeto conceito</span>
+              <h3>Pulso Fit</h3>
+              <p class="project__type">Academia</p>
+              <p>Visual com energia. Modalidades, planos, grade de aulas e chamada para aula experimental.</p>
+              <span class="project__link">Ver projeto <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
+
+          <a class="project" href="modelos/restaurante/">
+            <img class="project__shot" src="assets/card-restaurante.jpg" width="780" height="976" loading="lazy" alt="">
+            <div class="project__body">
+              <span class="badge">Projeto conceito</span>
+              <h3>Tempero da Vila</h3>
+              <p class="project__type">Restaurante</p>
+              <p>Claro e acolhedor. Cardápio por categoria, horários, localização e pedido pelo WhatsApp.</p>
+              <span class="project__link">Ver projeto <span aria-hidden="true">→</span></span>
+            </div>
+          </a>
         </div>
       </div>
     </section>
@@ -148,68 +196,8 @@
       </div>
     </section>
 
-    <!-- ========== PROJETOS ========== -->
-    <section class="section section--alt" id="projetos">
-      <div class="container">
-        <div class="section__head">
-          <h2 class="section__title">Veja como o seu site pode ficar</h2>
-          <p class="section__lead">
-            Estes são <strong>projetos conceito</strong>: negócios fictícios que eu criei para mostrar o estilo do meu trabalho.
-            Abra no celular e navegue como se fosse o seu cliente.
-          </p>
-        </div>
-
-        <div class="projects">
-          <a class="project" href="modelos/barbearia/">
-            <div class="project__preview project__preview--barber" aria-hidden="true">
-              <span class="project__preview-title">Navalha Carioca</span>
-              <span class="project__preview-sub">Corte e barba no capricho</span>
-              <span class="project__preview-btn">Agendar</span>
-            </div>
-            <div class="project__body">
-              <span class="badge">Projeto conceito</span>
-              <h3>Navalha Carioca</h3>
-              <p class="project__type">Barbearia</p>
-              <p>Clássico em preto e dourado. Tabela de serviços com preços, horários e agendamento pelo WhatsApp.</p>
-              <span class="project__link">Ver projeto <span aria-hidden="true">→</span></span>
-            </div>
-          </a>
-
-          <a class="project" href="modelos/academia/">
-            <div class="project__preview project__preview--gym" aria-hidden="true">
-              <span class="project__preview-title">PULSO FIT</span>
-              <span class="project__preview-sub">Treino de verdade, perto de casa</span>
-              <span class="project__preview-btn">Aula grátis</span>
-            </div>
-            <div class="project__body">
-              <span class="badge">Projeto conceito</span>
-              <h3>Pulso Fit</h3>
-              <p class="project__type">Academia</p>
-              <p>Visual com energia. Modalidades, planos, grade de aulas e chamada para aula experimental.</p>
-              <span class="project__link">Ver projeto <span aria-hidden="true">→</span></span>
-            </div>
-          </a>
-
-          <a class="project" href="modelos/restaurante/">
-            <div class="project__preview project__preview--food" aria-hidden="true">
-              <span class="project__preview-title">Tempero da Vila</span>
-              <span class="project__preview-sub">Comida caseira com gosto de domingo</span>
-              <span class="project__preview-btn">Ver cardápio</span>
-            </div>
-            <div class="project__body">
-              <span class="badge">Projeto conceito</span>
-              <h3>Tempero da Vila</h3>
-              <p class="project__type">Restaurante</p>
-              <p>Claro e acolhedor. Cardápio por categoria, horários, localização e pedido pelo WhatsApp.</p>
-              <span class="project__link">Ver projeto <span aria-hidden="true">→</span></span>
-            </div>
-          </a>
-        </div>
-      </div>
-    </section>
-
     <!-- ========== COMO FUNCIONA ========== -->
-    <section class="section" id="como-funciona">
+    <section class="section section--alt" id="como-funciona">
       <div class="container">
         <div class="section__head">
           <h2 class="section__title">Do primeiro “oi” ao site no ar</h2>
@@ -257,7 +245,7 @@
     </section>
 
     <!-- ========== SOBRE ========== -->
-    <section class="section section--alt" id="sobre">
+    <section class="section" id="sobre">
       <div class="container about">
         <div class="about__text">
           <div class="about__head">
@@ -265,8 +253,8 @@
             <h2 class="section__title">Prazer, eu sou Miguel</h2>
           </div>
           <p>
-            Sou da Zona Oeste do Rio e programo em Python. Agora estou levando isso para os negócios aqui da região:
-            sites simples, rápidos e que funcionam bem no celular.
+            Sou da Zona Oeste do Rio e faço sites para os negócios aqui da região: simples, rápidos e que funcionam
+            bem no celular.
           </p>
           <p>
             Estou começando, e isso tem uma vantagem para você: cuido de cada projeto pessoalmente, do primeiro
@@ -286,7 +274,7 @@
     </section>
 
     <!-- ========== CONTATO ========== -->
-    <section class="section" id="contato">
+    <section class="section section--alt" id="contato">
       <div class="container contact">
         <div class="contact__intro">
           <h2 class="section__title">Vamos colocar o seu negócio na internet?</h2>
@@ -355,8 +343,8 @@
       </div>
       <nav aria-label="Links do rodapé">
         <ul class="footer__links">
-          <li><a href="#servicos">Serviços</a></li>
           <li><a href="#projetos">Projetos</a></li>
+          <li><a href="#servicos">Serviços</a></li>
           <li><a href="#como-funciona">Como funciona</a></li>
           <li><a href="#sobre">Sobre</a></li>
           <li><a href="#contato">Contato</a></li>
